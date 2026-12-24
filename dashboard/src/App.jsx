@@ -31,7 +31,7 @@ function App() {
       const d = await r.json()
       // Each score object now includes severity_label and severity_level from the backend
       setScores(d.scores || [])
-    } catch (_) { /* backend not reachable yet */ }
+    } catch { /* backend not reachable yet */ }
   }, [])
 
   const fetchStatus = useCallback(async () => {
@@ -42,7 +42,7 @@ function App() {
       ])
       if (det.status === 'fulfilled') setDetectorStatus(det.value)
       if (eng.status === 'fulfilled') setEngineStatus(eng.value)
-    } catch (_) { }
+    } catch { /* keep the last known status */ }
   }, [])
 
   useEffect(() => {
@@ -63,7 +63,7 @@ function App() {
         try {
           const evt = JSON.parse(e.data)
           setEvents(prev => [evt, ...prev].slice(0, 200))
-        } catch (_) { }
+        } catch { /* ignore malformed events */ }
       }
       ws.onclose = () => { timer = setTimeout(connect, 3000) }
       wsRef.current = ws
