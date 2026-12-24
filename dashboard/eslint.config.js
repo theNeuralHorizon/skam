@@ -16,6 +16,13 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    rules: {
+      // ESLint core does not count JSX usage, so ignore component-style names.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Existing polling and history effects set state on purpose; flag, don't fail.
+      'react-hooks/set-state-in-effect': 'warn',
     },
   },
 ])
